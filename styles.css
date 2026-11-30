@@ -1,6 +1,6 @@
 
 /* ==========================================================================
-   WEINER — INDUSTRIAL BRUTALIST BUILD
+   WEINER - INDUSTRIAL BRUTALIST BUILD
    Archetype: SWISS INDUSTRIAL PRINT (light substrate)
    Substrate: unbleached documentation paper. Ink: carbon. Accent: hazard red.
    No radii. No gradients. No soft shadows. Grid lines are structural.
@@ -15,8 +15,8 @@
   --grey-2:  #A6A49D;
   --red:     #E61919;
 
-  --sans: "Archivo", "Helvetica Neue", sans-serif;
-  --black: "Archivo Black", "Archivo", "Helvetica Neue", sans-serif;
+  --sans: "Inter", "Helvetica Neue", sans-serif;
+  --black: "Inter", "Helvetica Neue", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
 
   --gut: clamp(14px, 3vw, 40px);
@@ -52,7 +52,7 @@ body {
   overflow-x: hidden;
 }
 
-/* mechanical noise — fixed, never on scrolling content */
+/* mechanical noise - fixed, never on scrolling content */
 .noise {
   position: fixed;
   inset: 0;
@@ -87,10 +87,10 @@ a { color: inherit; text-decoration: none; }
 
 .macro {
   font-family: var(--black);
-  font-weight: 400;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.042em;
-  line-height: 0.86;
+  line-height: 1.02;
   margin: 0;
 }
 
@@ -142,7 +142,7 @@ section { padding-block: clamp(56px, 8vw, 128px); }
   margin-bottom: clamp(28px, 4vw, 56px);
 }
 
-/* razor grid — 1px dividers from gap + parent bg */
+/* razor grid - 1px dividers from gap + parent bg */
 .hairgrid { display: grid; gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
 .hairgrid > * { background: var(--paper); }
 
@@ -171,6 +171,7 @@ section { padding-block: clamp(56px, 8vw, 128px); }
 
 .mark {
   font-family: var(--black);
+  font-weight: 900;
   font-size: 15px;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -231,6 +232,7 @@ body.open { overflow: hidden; }
 html:has(body.open) { overflow: hidden; }
 
 .menu a {
+  font-weight: 900;
   flex: 1;
   display: flex;
   align-items: center;
@@ -245,7 +247,7 @@ html:has(body.open) { overflow: hidden; }
 .menu a:active { background: var(--red); color: var(--paper-2); }
 
 /* ==========================================================================
-   PLATES (image slots — replace with real work)
+   PLATES (image slots - replace with real work)
    ========================================================================== */
 
 .plate {
@@ -308,15 +310,14 @@ html:has(body.open) { overflow: hidden; }
   letter-spacing: 0.11em;
 }
 
-/* FIG. tags hidden by request. The markup stays in place — delete this rule
+/* FIG. tags hidden by request. The markup stays in place - delete this rule
    to bring the red plate numbers back. */
 .plate-corner { display: none; }
 
 /* --------------------------------------------------------------------------
    DROPPING IN A REAL IMAGE
 
-   Put an <img> inside any .plate and the placeholder switches itself off —
-   halftone, crop cross and the grey caption all disappear:
+   Put an <img> inside any .plate and the placeholder switches itself off - halftone, crop cross and the grey caption all disappear:
 
      <div class="plate">
        <img src="images/risky-01.jpg" alt="RISKY campaign key visual">
@@ -394,6 +395,12 @@ html:has(body.open) { overflow: hidden; }
 
 .hero-plate { aspect-ratio: 16 / 9; border: 0; }
 
+/* two-column hero: the photo must fill its half of the row, otherwise the
+   grid's black backing shows as a band under a short 16:9 plate */
+@media (min-width: 861px) {
+  .hero-plate { aspect-ratio: auto; height: 100%; min-height: 0; align-self: stretch; }
+}
+
 .cta {
   display: inline-flex;
   align-items: center;
@@ -431,7 +438,7 @@ html:has(body.open) { overflow: hidden; }
   transition: background 90ms linear, color 90ms linear;
 }
 
-.idx-row h3 { margin: 0; font-family: var(--black); font-size: clamp(1.15rem, 2.6vw, 2.1rem); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1; }
+.idx-row h3 { margin: 0; font-family: var(--black); font-size: clamp(1.15rem, 2.6vw, 2.1rem); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1.12; }
 .idx-row .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--grey); }
 .idx-row .go { text-align: right; font-family: var(--mono); font-size: 15px; }
 
@@ -451,13 +458,16 @@ html:has(body.open) { overflow: hidden; }
 
 .feature { background: var(--paper); display: flex; flex-direction: column; }
 .feature.w7 { grid-column: span 7; }
+.feature.w6 { grid-column: span 6; }
 .feature.w5 { grid-column: span 5; }
 .feature.w12 { grid-column: span 12; }
+#project-yandex-afisha { scroll-margin-top: calc(var(--bar) + 16px); }
 
 .feature .plate { border: 0; border-bottom: 1px solid var(--ink); }
 /* paired row: plates stretch to a shared height so the captions align */
 .feature.w7 .plate,
 .feature.w5 .plate { flex: 1 1 auto; min-height: clamp(260px, 32vw, 480px); }
+.feature.w6 .plate { flex: 1 1 auto; aspect-ratio: 16 / 9; }
 .feature.w12 .plate { aspect-ratio: 21 / 8; }
 
 .feature-foot {
@@ -472,7 +482,7 @@ html:has(body.open) { overflow: hidden; }
 .feature:hover .feature-foot { background: var(--red); color: var(--paper-2); }
 .feature:hover .feature-foot .dim { color: var(--paper-2); }
 
-.feature-foot h3 { margin: 4px 0 0; font-family: var(--black); font-size: var(--t-md); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1; }
+.feature-foot h3 { margin: 4px 0 0; font-family: var(--black); font-size: var(--t-md); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1.12; }
 
 /* ==========================================================================
    DISCIPLINES
@@ -497,7 +507,7 @@ html:has(body.open) { overflow: hidden; }
 .disc:hover { background: var(--red); }
 .disc:hover .dim { color: var(--paper-2); }
 
-.disc h3 { margin: 0; font-family: var(--black); font-size: clamp(1.1rem, 1.9vw, 1.6rem); text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.95; }
+.disc h3 { margin: 0; font-family: var(--black); font-size: clamp(1.1rem, 1.9vw, 1.6rem); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1.12; }
 .disc p { font-size: 13.5px; line-height: 1.45; color: var(--grey-2); margin-top: auto; }
 
 /* ==========================================================================
@@ -514,6 +524,12 @@ html:has(body.open) { overflow: hidden; }
 
 .about > * { background: var(--paper); }
 .about-plate { aspect-ratio: 3 / 4; border: 0; }
+
+/* same as the hero: the portrait fills its column so the grid backing
+   never shows as a black band under a short plate */
+@media (min-width: 861px) {
+  .about-plate { aspect-ratio: auto; height: 100%; min-height: 0; align-self: stretch; }
+}
 .about-text { padding: clamp(20px, 2.6vw, 40px); display: flex; flex-direction: column; gap: 22px; }
 
 .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--ink); border: 1px solid var(--ink); margin-top: auto; }
@@ -538,7 +554,7 @@ html:has(body.open) { overflow: hidden; }
 }
 
 .svc-row:hover { background: var(--paper-2); }
-.svc-row h3 { margin: 0; font-family: var(--black); font-size: var(--t-md); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1; }
+.svc-row h3 { margin: 0; font-family: var(--black); font-size: var(--t-md); text-transform: uppercase; letter-spacing: -0.035em; line-height: 1.12; }
 .svc-row .price { text-align: right; font-family: var(--black); font-size: clamp(1.1rem, 1.9vw, 1.6rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .svc-row .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.11em; color: var(--grey); margin-bottom: 5px; }
 
@@ -595,6 +611,31 @@ footer { border-top: 1px solid var(--ink); }
 
 .case-plate-lead { aspect-ratio: 21 / 9; }
 
+.case-video { aspect-ratio: 16 / 9; }
+
+.case-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.case-top > section.case-split, .case-gallery { padding-block: 0; }
+.case-gallery { margin-block: clamp(24px, 3.4vw, 48px); }
+.case-gallery h2 { margin-bottom: 14px; }
+.case-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.case-gallery-grid picture { display: block; }
+.case-gallery-grid img { display: block; width: 100%; height: auto; }
+
+#slurp-website { scroll-margin-top: calc(var(--bar) + 16px); }
+.site-recordings { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: clamp(24px, 3.4vw, 48px); }
+.site-recordings figure { margin: 0; }
+.site-recordings figcaption { margin-top: 8px; }
+
+@media (max-width: 680px) {
+  .case-gallery-grid { grid-template-columns: 1fr; }
+}
+
 .case-split {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
@@ -636,6 +677,7 @@ footer { border-top: 1px solid var(--ink); }
 }
 
 .nextbar h3 { margin: 4px 0 0; font-family: var(--black); font-size: var(--t-lg); text-transform: uppercase; letter-spacing: -0.04em; line-height: 1; }
+.case-source { border-top: 0; }
 
 .back {
   display: inline-flex;
@@ -652,7 +694,7 @@ footer { border-top: 1px solid var(--ink); }
 .back:hover { background: var(--ink); color: var(--paper); }
 
 /* ==========================================================================
-   REVEAL — mechanical wipe, no easing softness
+   REVEAL - mechanical wipe, no easing softness
    ========================================================================== */
 
 .rv { opacity: 0; transform: translateY(18px); transition: opacity 260ms linear, transform 260ms cubic-bezier(0.2, 0, 0, 1); }
@@ -674,11 +716,15 @@ footer { border-top: 1px solid var(--ink); }
   .feature.w7, .feature.w5 { grid-column: span 12; }
 }
 
+@media (max-width: 680px) {
+  .feature.w6 { grid-column: span 12; }
+}
+
 @media (max-width: 860px) {
   .navset { display: none; }
   .burger { display: block; }
   .hero-body { grid-template-columns: 1fr; }
-  /* the hero photograph is a wide dome — a 4:3 crop eats it */
+  /* the hero photograph is a wide dome - a 4:3 crop eats it */
   .hero-plate { aspect-ratio: 16 / 9; }
   .about { grid-template-columns: 1fr; }
   .about-plate { aspect-ratio: 4 / 3; }
@@ -714,7 +760,7 @@ footer { border-top: 1px solid var(--ink); }
    TOUCH
    A finger is about 9mm wide. Anything under 44px is a coin toss, so every
    tappable thing gets that much height here. Pointer devices keep the tight
-   print spacing — this block never applies to them.
+   print spacing - this block never applies to them.
    -------------------------------------------------------------------------- */
 
 @media (pointer: coarse) {
@@ -783,7 +829,7 @@ footer { border-top: 1px solid var(--ink); }
 .navset a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 
 /* ==========================================================================
-   PRINT — recruiters print portfolios. Give them a clean sheet.
+   PRINT - recruiters print portfolios. Give them a clean sheet.
    ========================================================================== */
 
 @media print {
@@ -818,7 +864,7 @@ footer { border-top: 1px solid var(--ink); }
 
 
 /* ==========================================================================
-   VIDEO LOOPS — same behaviour as a photograph inside a plate
+   VIDEO LOOPS - same behaviour as a photograph inside a plate
    ========================================================================== */
 
 .plate video {
@@ -842,7 +888,7 @@ footer { border-top: 1px solid var(--ink); }
   .plate video::-webkit-media-controls-panel { opacity: 1; }
 }
 
-/* visually hidden — read by screen readers and search engines, not shown */
+/* visually hidden - read by screen readers and search engines, not shown */
 .vh {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -853,17 +899,18 @@ footer { border-top: 1px solid var(--ink); }
   white-space: nowrap;
 }
 
-/* a long about-heading balances better than any hard-coded line break */
+.t-hero { line-height: 0.88; }
+
 .about-head {
   text-wrap: balance;
-  text-wrap: pretty;
+  text-wrap: pretty;   /* fallback for engines without balance */
 }
 
 /* ==========================================================================
-   CASE: OREOL TV — GIF showreel recorded in the prototype
+   CASE: ОРЕОЛ ТВ - шоурил из GIF-записей прототипа
    ========================================================================== */
 
-/* the GIFs are recorded in 16:9 — a 21:9 crop would cut off the menu and the player */
+/* GIF записан в 16:9 - кадр 21:9 срезал бы меню и плеер */
 .case-plate-lead.reel-lead { aspect-ratio: 16 / 9; }
 
 .reel-figs { margin-block: clamp(24px, 3.4vw, 48px) 0; }
@@ -883,11 +930,11 @@ footer { border-top: 1px solid var(--ink); }
 .reel-item figcaption { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .reel-item figcaption p { font-size: 14.5px; line-height: 1.5; max-width: 56ch; }
 
-/* the phone sits in the same 16:9 frame, centered on black */
+/* телефон стоит в том же кадре 16:9, по центру на черном */
 .reel-phone .plate { background: var(--ink); }
 .reel-phone .plate img { object-fit: contain; padding-block: 12px; }
 
-/* research quotes are long — slightly smaller than the rates table */
+/* в таблице исследования цитаты длинные - кегль чуть меньше, чем у ставок */
 .pains .svc-row h3 { font-size: clamp(1.05rem, 1.7vw, 1.45rem); }
 .pains .svc-row .desc .mono { display: block; margin-top: 8px; }
 
@@ -896,9 +943,9 @@ footer { border-top: 1px solid var(--ink); }
   .reel-phone .plate { aspect-ratio: 4 / 5; }
 }
 
-/* Oreol card on the home page: 16:9 GIF in a wide frame, keep the top of the frame with the menu */
+/* карточка Ореола на главной: GIF 16:9 в широкой рамке, держим верх кадра с меню */
 .feature.w12.feature-reel .plate { aspect-ratio: 2 / 1; }
 .feature-reel .plate img { object-position: center top; }
 
-/* GIF showreel: phones load the light versions */
+/* GIF-шоурил: на телефоне грузятся легкие версии */
 picture { display: contents; }

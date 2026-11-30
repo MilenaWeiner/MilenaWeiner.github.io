@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yandex COMMO Brand Art Direction | Milena Weiner</title>
+<meta name="description" content="An audit of COMMO’s visual identity for Yandex Factory and a proposal for its new product strategy, with four levels, three collections and distinct visual behavior by product line.">
+<meta name="author" content="Milena Weiner">
+<meta name="theme-color" content="#EAE8E3">
+<link rel="canonical" href="https://milenaweiner.github.io/commo.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://milenaweiner.github.io/commo.html">
+<meta property="og:title" content="Yandex COMMO Brand Art Direction | Milena Weiner">
+<meta property="og:description" content="An audit of COMMO’s visual identity for Yandex Factory and a proposal for its new product strategy, with four levels, three collections and distinct visual behavior by product line.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://milenaweiner.github.io/images/commo-cover.webp">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="1012">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yandex COMMO Brand Art Direction | Milena Weiner">
+<meta name="twitter:description" content="An audit of COMMO’s visual identity for Yandex Factory and a proposal for its new product strategy, with four levels, three collections and distinct visual behavior by product line.">
+<meta name="twitter:image" content="https://milenaweiner.github.io/images/commo-cover.webp">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* Case study presentation carousel */
+.deck { padding: 0; margin-block: clamp(4px, 1vw, 10px) clamp(20px, 2.6vw, 36px); border: 1px solid var(--ink); background: var(--ink); }
+.deck-frame { position: relative; }
+.deck-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--paper-2);
+}
+.deck-track::-webkit-scrollbar { display: none; }
+.deck-track:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.deck-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; }
+.deck-slide img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper-2); }
+
+.deck-bar {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+.deck-nav { display: flex; gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
+.deck-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  padding: 9px 14px;
+  transition: background 90ms linear, color 90ms linear;
+}
+.deck-btn:hover:not(:disabled) { background: var(--red); color: var(--paper-2); }
+.deck-btn:disabled { background: var(--paper); color: var(--grey-2); cursor: default; }
+.deck-count { font-size: 11px; letter-spacing: 0.13em; white-space: nowrap; }
+.deck-progress { height: 3px; background: #C9C7C1; border: 1px solid var(--ink); }
+.deck-progress span { display: block; height: 100%; background: var(--ink); transition: width 140ms linear; }
+
+@media (max-width: 560px) {
+  .deck-bar { grid-template-columns: auto minmax(0, 1fr); row-gap: 10px; }
+  .deck-progress { grid-column: 1 / -1; }
+}
+@media (pointer: coarse) { .deck-btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .deck-track { scroll-behavior: auto; }
+  .deck-progress span { transition: none; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Yandex COMMO Brand Art Direction",
+  "url": "https://milenaweiner.github.io/commo.html",
+  "creator": {
+    "@type": "Person",
+    "name": "Milena Weiner",
+    "url": "https://milenaweiner.github.io/"
+  },
+  "image": "https://milenaweiner.github.io/images/commo-cover.webp",
+  "description": "An audit of COMMO’s visual identity for Yandex Factory and a proposal for its new product strategy, with four levels, three collections and distinct visual behavior by product line.",
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================ TOPBAR ============================ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="mark" href="index.html">Milena Weiner<sup>®</sup></a>
+    <nav class="navset" aria-label="Sections">
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#disciplines">Services</a>
+      <a href="index.html#about">Bio</a>
+      <a href="index.html#services">Rates</a>
+      <a href="https://drive.google.com/file/d/1ZHvVQ1WQq3dRfctxnfuFkj0ukeLolPwN/view?usp=sharing" target="_blank" rel="noopener">CV ↗</a>
+      <a class="hot" href="index.html#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false">Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="index.html#work">Projects</a>
+  <a href="index.html#disciplines">Services</a>
+  <a href="index.html#about">Bio</a>
+  <a href="index.html#services">Rates</a>
+  <a href="https://drive.google.com/file/d/1ZHvVQ1WQq3dRfctxnfuFkj0ukeLolPwN/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<main id="main">
+
+  <article class="rail case-top">
+    <a class="back" href="index.html#work">&lt;&lt;&lt; Projects</a>
+
+    <div class="case-title">
+      <span class="mono dim">Project 02 / Brand art direction and presentation</span>
+      <h1 class="macro t-xl" style="margin-top: 12px;">Yandex COMMO<span class="vh"> — Identity audit and proposal</span></h1>
+    </div>
+
+    <section class="deck" aria-roledescription="carousel" aria-label="COMMO presentation, 20 slides">
+      <div class="deck-frame">
+        <div class="deck-track" id="deckTrack" tabindex="0" aria-label="Presentation slides. Use the arrow keys to browse.">
+        <figure class="deck-slide">
+          <img src="images/commo-s01.webp" width="1600" height="900" alt="Slide 01 of 20. Cover for the proposal to evolve COMMO’s visual identity." fetchpriority="high">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s02.webp" width="1600" height="900" alt="Slide 02 of 20. Agenda covering the audit, design challenge, proposal and applications." decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s03.webp" width="1600" height="900" alt="Slide 03 of 20. COMMO’s brand principles of aesthetics, humanity, precision and practicality." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s04.webp" width="1600" height="900" alt="Slide 04 of 20. Four elements of the existing visual language that work well." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s05.webp" width="1600" height="900" alt="Slide 05 of 20. Audit of applications covering what to keep, what can change and where clarity drops." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s06.webp" width="1600" height="900" alt="Slide 06 of 20. Product strategy with four distinct levels in the portfolio." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s07.webp" width="1600" height="900" alt="Slide 07 of 20. Color alone cannot distinguish the new product range." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s08.webp" width="1600" height="900" alt="Slide 08 of 20. Brand architecture assigning a distinct role to each level." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s09.webp" width="1600" height="900" alt="Slide 09 of 20. One visual language across different products." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s10.webp" width="1600" height="900" alt="Slide 10 of 20. More specific cues closer to the product." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s11.webp" width="1600" height="900" alt="Slide 11 of 20. Research references informing the design principles for three collections." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s12.webp" width="1600" height="900" alt="Slide 12 of 20. Essential collection moodboard focused on clarity." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s13.webp" width="1600" height="900" alt="Slide 13 of 20. Signature collection moodboard focused on character." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s14.webp" width="1600" height="900" alt="Slide 14 of 20. Advanced collection moodboard focused on depth." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s15.webp" width="1600" height="900" alt="Slide 15 of 20. Distinct approaches to rhythm, composition and motion for TRUE, GO, TURBO and POWER." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s16.webp" width="1600" height="900" alt="Slide 16 of 20. Proposed catalog with entry points by product and use case." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s17.webp" width="1600" height="900" alt="Slide 17 of 20. Testing the GO line at three levels of expression." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s18.webp" width="1600" height="900" alt="Slide 18 of 20. A content direction for the brand’s social channels." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s19.webp" width="1600" height="900" alt="Slide 19 of 20. Rollout plan that tests the system in use before documenting the rules." loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide">
+          <img src="images/commo-s20.webp" width="1600" height="900" alt="Slide 20 of 20. Closing slide with author contact information." loading="lazy" decoding="async">
+        </figure>
+        </div>
+        <span class="plate-corner">FIG. 06</span>
+      </div>
+      <div class="deck-bar">
+        <div class="deck-nav">
+          <button type="button" class="deck-btn" id="deckPrev" aria-label="Previous slide" disabled>&lt;&lt;&lt;</button>
+          <button type="button" class="deck-btn" id="deckNext" aria-label="Next slide">&gt;&gt;&gt;</button>
+        </div>
+        <span class="mono deck-count" id="deckCount" aria-live="polite">Slide 01 / 20</span>
+        <div class="deck-progress" aria-hidden="true"><span id="deckFill" style="width: 5%;"></span></div>
+      </div>
+    </section>
+
+    <div class="spec" style="margin-top: 0;">
+      <div><span class="mono dim">Discipline</span><strong>Art direction · Identity</strong></div>
+      <div><span class="mono dim">Role</span><strong>Brand Art Director</strong></div>
+      <div><span class="mono dim">Client</span><strong>Yandex Factory · COMMO</strong></div>
+      <div><span class="mono dim">Format</span><strong>20-slide presentation</strong></div>
+    </div>
+
+    <div class="case-split">
+      <div><h2>Brief</h2></div>
+      <div>
+        <p class="copy">
+          Review COMMO’s existing visual language and propose how it could evolve to support the brand’s product strategy.
+        </p>
+        <p class="copy">
+          I audited what was working and where the system lost clarity as the range grew. COMMO’s strengths were its everyday settings, tactile imagery, calm voice and product shapes. Color was doing several jobs at once, carrying the mood, signaling the line and shaping the presentation. That made it hard for shoppers to tell products apart.
+        </p>
+      </div>
+    </div>
+
+    <div class="plate" style="aspect-ratio: 16 / 9;">
+      <img src="images/commo-s17.webp" width="1600" height="900" alt="A scalability test of the GO line across Essential, Signature and Advanced" loading="lazy" decoding="async">
+      <span class="plate-corner">FIG. 06.1</span>
+    </div>
+
+    <div class="case-split">
+      <div><h2>The concept</h2></div>
+      <div>
+        <p class="copy">
+          I gave each level of the identity a distinct role. The master brand provides a recognizable foundation. Essential, Signature and Advanced define how expressive each collection can be. TRUE, GO, TURBO and POWER guide the rhythm, composition and motion of each product line. The category communicates the product’s function and specifications.
+        </p>
+        <p class="copy">
+          The closer shoppers get to choosing a product, the more specific the cues become. The range shares a single visual language while giving each product a clear place in it.
+        </p>
+      </div>
+    </div>
+
+    <div class="plate" style="aspect-ratio: 16 / 9;">
+      <img src="images/commo-s09.webp" width="1600" height="900" alt="One visual language across products, with expression varying by collection and line" loading="lazy" decoding="async">
+      <span class="plate-corner">FIG. 06.2</span>
+    </div>
+
+    <div class="case-split">
+      <div><h2>Delivered</h2></div>
+      <div><p class="copy">
+          Visual audit · four-level brand architecture · moodboards and principles for three collections · visual behavior by line · scalability test · catalog and social concepts · rollout plan · 20-slide presentation.
+        </p></div>
+    </div>
+
+    <div class="nextbar">
+      <div>
+        <span class="mono dim">Next / 03</span>
+        <h3>Oreol TV</h3>
+      </div>
+      <a class="cta" href="oreol.html">Open <span>&gt;&gt;&gt;</span></a>
+    </div>
+  <div class="rail">
+    <div class="foot-grid">
+      <div><span class="mono dim">© 2026</span><br><span class="mono">Milena Weiner®</span></div>
+      <div><span class="mono dim">Location</span><br><span class="mono">Worldwide</span></div>
+      <div><span class="mono dim">Role</span><br><span class="mono">Design Lead</span></div>
+      <div><span class="mono dim">Archive</span><br><a class="mono" href="https://www.behance.net/MilenaSharee9d" target="_blank" rel="noopener">Behance ↗</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var track = document.getElementById("deckTrack");
+  if (!track) return;
+  var prev = document.getElementById("deckPrev");
+  var next = document.getElementById("deckNext");
+  var count = document.getElementById("deckCount");
+  var fill = document.getElementById("deckFill");
+  var total = track.children.length;
+
+  function index() {
+    var w = track.clientWidth || 1;
+    return Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / w)));
+  }
+  function sync() {
+    var i = index();
+    count.textContent = "Slide " + String(i + 1).padStart(2, "0") + " / " + total;
+    fill.style.width = ((i + 1) / total * 100) + "%";
+    prev.disabled = i === 0;
+    next.disabled = i === total - 1;
+  }
+  function go(step) {
+    var w = track.clientWidth;
+    track.scrollTo({ left: (index() + step) * w });
+  }
+
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  track.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight") { ev.preventDefault(); go(1); }
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); go(-1); }
+  });
+
+  var t;
+  track.addEventListener("scroll", function () {
+    clearTimeout(t);
+    t = setTimeout(sync, 70);
+  }, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+})();
+</script>
+<script src="script.js" defer></script>
+</body>
+</html>
